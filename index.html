@@ -317,14 +317,14 @@ footer .sc{color:#fff}
       <a class="btn" href="https://robot-fm-safety.github.io/papers/8_SafeCasa_A_Benchmark_Dataset.pdf" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
         Paper</a>
-      <span class="btn ghost" aria-disabled="true" title="arXiv preprint coming soon">arXiv <span class="soon">soon</span></span>
+      <a class="btn" href="https://arxiv.org/abs/2611.38430" target="_blank" rel="noopener noreferrer">arXiv</a>
       <a class="btn" href="#">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
         Code <span class="soon">soon</span></a>
       <a class="btn" href="#">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
         Dataset <span class="soon">soon</span></a>
-      <span class="btn ghost" aria-disabled="true" title="Citation available after paper release">BibTeX <span class="soon">soon</span></span>
+      <button class="btn" id="bibtex-btn" type="button" style="font-family:inherit;cursor:pointer" title="Copy BibTeX citation" aria-live="polite">BibTeX</button>
     </div>
   </div>
 </header>
@@ -553,6 +553,29 @@ footer .sc{color:#fff}
 
 <script>
 (function(){
+  /* Copy BibTeX citation */
+  var bibBtn = document.getElementById("bibtex-btn");
+  var bibtex = `@misc{kim2026safecasabenchmarkdatasetphysical,
+  title={SafeCasa: A Benchmark Dataset for Physical Safety in Household Robotic Manipulation},
+  author={Yunsu Kim and Harim Lee and Sehoon Park and Doyoung Kim and Alexander W. Olson and Tanmana Sadhu and Ali Pesaranghader},
+  year={2026},
+  eprint={2611.38430},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2611.38430},
+}`;
+  var bibTimer;
+  bibBtn.addEventListener("click", async function(){
+    try {
+      await navigator.clipboard.writeText(bibtex);
+      bibBtn.textContent = "Copied!";
+      clearTimeout(bibTimer);
+      bibTimer = setTimeout(function(){ bibBtn.textContent = "BibTeX"; }, 2000);
+    } catch (err) {
+      window.prompt("Copy the BibTeX citation:", bibtex);
+    }
+  });
+
   /* institution logos: show the placeholder if the file is missing */
   document.querySelectorAll(".inst img").forEach(function(img){
     function miss(){ img.parentNode.classList.add("missing"); }
